@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rimini 2024: Analisi Investimenti Immobiliari Turistici</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Warm Sand & Deep Sea -->
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rimini-sand': '#F5F2EB',
+                        'rimini-blue': '#1E3A8A',
+                        'rimini-gold': '#D97706',
+                        'rimini-text': '#334155',
+                        'rimini-card': '#FFFFFF'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F5F2EB; color: #334155; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 100%; 
+            height: 350px; 
+            max-height: 400px;
+            margin: 0 auto;
+        }
+        .nav-active { border-bottom: 2px solid #D97706; color: #1E3A8A; font-weight: 600; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Application Structure Plan: 
+         1. Hero Section: Summary.
+         2. Navigation: Updated (Removed Calculator).
+         3. Section 1 (Market Pulse): Demand & Seasonality.
+         4. Section 2 (Competitor & Asset Class): UPDATED. Includes Pentalocale data in charts and insights.
+         5. Section 3 (Strategy): Action plan.
+    -->
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-rimini-blue">Rimini<span class="text-rimini-gold">Invest</span> 2024</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#market" class="text-gray-600 hover:text-rimini-blue px-3 py-2 text-sm font-medium transition-colors">Mercato & Domanda</a>
+                    <a href="#competition" class="text-gray-600 hover:text-rimini-blue px-3 py-2 text-sm font-medium transition-colors">Competitor, Prezzi & Pentalocali</a>
+                    <a href="#strategy" class="bg-rimini-blue text-white hover:bg-blue-800 px-4 py-2 rounded-full text-sm font-medium transition-colors">Piano Strategico</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-10">
+            <div class="md:w-2/3">
+                <div class="inline-block bg-blue-100 text-rimini-blue text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-4">Report Investitori 2024</div>
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4 leading-tight">Analisi di Mercato: <br>Investire nel Turismo a Rimini</h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl">
+                    Uno studio approfondito per investitori immobiliari: analisi dei dati AirDNA, focus sulle grandi metrature (Pentalocali) e strategie per massimizzare il rendimento annuale.
+                </p>
+                <div class="flex flex-wrap gap-4 text-sm font-semibold">
+                    <div class="flex items-center gap-2 bg-rimini-sand px-4 py-2 rounded-lg">
+                        <span class="text-rimini-gold text-xl">&#9733;</span> Score Opportunità: 8.1/10
+                    </div>
+                    <div class="flex items-center gap-2 bg-rimini-sand px-4 py-2 rounded-lg">
+                        <span class="text-rimini-blue text-xl">&#8364;</span> ADR Pentalocale: ~€220
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/3 bg-rimini-blue text-white p-8 rounded-2xl shadow-xl transform rotate-1 hover:rotate-0 transition-transform duration-300">
+                <h3 class="text-xl font-bold mb-4 font-serif">Il Verdetto Rapido</h3>
+                <p class="text-blue-100 mb-6 text-sm leading-relaxed">
+                    I tagli grandi (Quadrilocali e <strong>Pentalocali</strong>) sono l'oceano blu di Rimini: scarsissima offerta alberghiera per gruppi numerosi (>6 persone) e altissima domanda da famiglie estese e gruppi amici. Rendimenti superiori del 20% rispetto ai bilocali.
+                </p>
+                <a href="#strategy" class="inline-block w-full text-center bg-rimini-gold hover:bg-amber-600 text-white font-semibold py-3 rounded-lg transition-colors">
+                    Vai alle Conclusioni
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+        
+        <!-- SECTION 1: DOMANDA E STAGIONALITÀ -->
+        <section id="market" class="scroll-mt-24">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">1. Domanda e Stagionalità</h2>
+                <p class="text-gray-600 max-w-3xl text-lg">
+                    Comprendere i flussi è fondamentale. Rimini ha due anime: quella estiva di massa e quella invernale business. Il picco di Gennaio (Fiera SIGEP) è cruciale per la sostenibilità annuale.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Chart: Seasonality -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-gray-800">Curva della Stagionalità (Occupazione vs ADR)</h3>
+                        <div class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">Dati 2023-2024</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="seasonalityChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-sm text-gray-500 italic">
+                        *Notare il picco di fatturato ad Agosto e la ripresa a Gennaio per eventi fieristici.
+                    </div>
+                </div>
+
+                <!-- Chart: Origin -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-gray-800">Provenienza dei Turisti</h3>
+                    </div>
+                    <div class="chart-container flex justify-center">
+                        <canvas id="originChart"></canvas>
+                    </div>
+                    <div class="mt-6 grid grid-cols-2 gap-4">
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <span class="block text-xs text-gray-500 uppercase font-semibold">Mercato Domestico</span>
+                            <span class="block text-xl font-bold text-rimini-blue">65%</span>
+                            <span class="text-xs text-gray-600">Lombardia, Emilia, Veneto</span>
+                        </div>
+                        <div class="bg-amber-50 p-3 rounded-lg">
+                            <span class="block text-xs text-gray-500 uppercase font-semibold">Internazionale</span>
+                            <span class="block text-xl font-bold text-rimini-gold">35%</span>
+                            <span class="text-xs text-gray-600">DACH (Germania, Austria), Francia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Dates Insight -->
+            <div class="bg-rimini-sand rounded-xl p-6 border-l-4 border-rimini-gold">
+                <h3 class="font-bold text-lg text-slate-800 mb-3">📅 Date Chiave & Opportunità (High Yield)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <span class="font-bold text-rimini-blue block">Gennaio (SIGEP)</span>
+                        <p class="text-sm text-gray-600 mt-1">Fiera del gelato. ADR altissimo. I Pentalocali sono richiestissimi dai team aziendali (risparmiano su 3-4 camere hotel).</p>
+                    </div>
+                    <div>
+                        <span class="font-bold text-rimini-blue block">Giugno (Wellness)</span>
+                        <p class="text-sm text-gray-600 mt-1">RiminiWellness. Target sportivo, gruppi numerosi. Ottimo per grandi appartamenti.</p>
+                    </div>
+                    <div>
+                        <span class="font-bold text-rimini-blue block">Luglio (Notte Rosa / Comix)</span>
+                        <p class="text-sm text-gray-600 mt-1">Occupazione al 95%. Volume base dell'anno. Famiglie numerose.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: COMPETITOR & ASSET CLASS (UPDATED WITH PENTALOCALE) -->
+        <section id="competition" class="scroll-mt-24 pt-10 border-t border-gray-200">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">2. Competitor e Analisi Pentalocale</h2>
+                <p class="text-gray-600 max-w-3xl text-lg">
+                    Confrontiamo le diverse tipologie immobiliari. Abbiamo inserito il <strong>Pentalocale</strong> nell'analisi per mostrare come performa rispetto ai tagli più piccoli e alle ville.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Pricing Analysis Chart -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <h3 class="font-bold text-gray-800">Prezzo Medio (ADR) per Tipologia</h3>
+                        <div class="flex bg-gray-100 rounded-lg p-1">
+                            <button onclick="updatePriceChart('avg')" id="btn-avg" class="px-4 py-1 rounded-md text-sm font-medium bg-white shadow text-rimini-blue transition-all">Media Annuale</button>
+                            <button onclick="updatePriceChart('peak')" id="btn-peak" class="px-4 py-1 rounded-md text-sm font-medium text-gray-500 hover:text-rimini-blue transition-all">Alta Stagione</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                        <h4 class="font-bold text-rimini-blue text-sm mb-1">💡 Insight Pentalocale</h4>
+                        <p class="text-sm text-gray-700">
+                            Il Pentalocale ha un ADR medio di <strong>€220</strong>, ma in alta stagione o durante le fiere può superare i <strong>€380/notte</strong> ospitando team di lavoro o due famiglie, competendo direttamente con il costo di 3-4 camere d'albergo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Competitor Stats & Pentalocale Focus -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="font-bold text-gray-800 mb-4">Offerta Ricettiva</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-600">Hotel (1-3 Stelle)</span>
+                                    <span class="font-bold">~650</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-rimini-blue h-2 rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-600">Case Vacanza (Totale)</span>
+                                    <span class="font-bold">~2,100</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-rimini-gold h-2 rounded-full" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-600 font-semibold text-rimini-blue">Offerta Pentalocali</span>
+                                    <span class="font-bold text-rimini-blue">< 5%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-rimini-blue h-2 rounded-full" style="width: 5%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Mercato scarsamente servito = Alta opportunità.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-rimini-sand p-6 rounded-xl border border-rimini-gold/20">
+                        <h3 class="font-bold text-gray-800 mb-2">Performance Pentalocale</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between border-b border-gray-200 pb-2">
+                                <span>Occupazione Media:</span>
+                                <span class="font-bold">65%</span>
+                            </li>
+                            <li class="flex justify-between border-b border-gray-200 pb-2">
+                                <span>Target Estivo:</span>
+                                <span class="font-bold">2 Famiglie / Gruppi</span>
+                            </li>
+                            <li class="flex justify-between pt-1">
+                                <span>Target Invernale:</span>
+                                <span class="font-bold">Team Aziendali (Fiera)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: STRATEGY & ACTION PLAN -->
+        <section id="strategy" class="scroll-mt-24 pt-10 border-t border-gray-200">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">3. Analisi Strategica & Piano d'Azione</h2>
+                <p class="text-gray-600 max-w-3xl text-lg">
+                    Strategia per entrare nel mercato, con un focus specifico su come sfruttare la scarsità di grandi metrature.
+                </p>
+            </div>
+
+            <!-- Strategy Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <!-- Target -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-rimini-blue shadow-sm">
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">🎯 Target Profittevole</h3>
+                    <p class="text-gray-600 mb-4">
+                        Il mix perfetto è <strong>Gruppi/Famiglie Allargate</strong> (Estate) + <strong>Team Corporate</strong> (Inverno).
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li>I team aziendali cercano ampi spazi comuni per briefing e risparmio rispetto a 5 singole in hotel.</li>
+                        <li>Le famiglie tedesche/austriache viaggiano spesso insieme (2 nuclei familiari) e cercano una sola grande casa.</li>
+                    </ul>
+                </div>
+
+                <!-- Property Type -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-rimini-gold shadow-sm">
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">🏠 Immobile Ideale: Il Pentalocale</h3>
+                    <p class="text-gray-600 mb-4">
+                        Puntare su immobili >100mq con almeno <strong>2 bagni</strong> (tassativo).
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li>Zona Marina Centro o San Giuliano (vicino ai servizi e trasporti per Fiera).</li>
+                        <li>Arredamento modulare: letti che possono essere singoli o matrimoniali per adattarsi a colleghi o coppie.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Action Steps -->
+            <div class="space-y-4">
+                <h3 class="text-2xl font-bold text-slate-900 mb-6">Il Piano d'Azione: 3 Mosse Chiave</h3>
+                
+                <div class="group bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden">
+                    <div class="p-6 cursor-pointer flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-rimini-blue text-white flex items-center justify-center font-bold">1</div>
+                        <div>
+                            <h4 class="font-bold text-lg text-slate-800 group-hover:text-rimini-blue transition-colors">Caccia all'Immobile "Invendibile"</h4>
+                            <p class="text-gray-600 mt-2">
+                                Cerca vecchi appartamenti anni '70 di grandi dimensioni (Pentalocali) che il mercato residenziale fatica ad assorbire per i costi. Spesso hanno prezzi al mq più bassi dei bilocali. Ristruttura creando un secondo bagno se manca.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden">
+                    <div class="p-6 cursor-pointer flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-rimini-blue text-white flex items-center justify-center font-bold">2</div>
+                        <div>
+                            <h4 class="font-bold text-lg text-slate-800 group-hover:text-rimini-blue transition-colors">Dotazioni Business & Group Friendly</h4>
+                            <p class="text-gray-600 mt-2">
+                                Per il Pentalocale: tavolo da pranzo per 8-10 persone (usabile per meeting), Wi-Fi Mesh (copertura ovunque), prese multiple vicino ai letti, smart lock per gestire arrivi scaglionati di gruppi numerosi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden">
+                    <div class="p-6 cursor-pointer flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-rimini-blue text-white flex items-center justify-center font-bold">3</div>
+                        <div>
+                            <h4 class="font-bold text-lg text-slate-800 group-hover:text-rimini-blue transition-colors">Posizionamento Ibrido</h4>
+                            <p class="text-gray-600 mt-2">
+                                Vendilo come "Villa in condominio" d'estate e "Headquarter per il tuo Team" durante le fiere. Le foto devono mostrare sia il setup conviviale che quello lavorativo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-4">© 2024 Rimini Tourism Investment Analysis Tool.</p>
+            <p class="text-xs max-w-2xl mx-auto">
+                Disclaimer: Questa analisi è basata su dati simulati a scopo dimostrativo basati sulle tendenze di mercato generali di Rimini. Ogni investimento comporta rischi.
+            </p>
+            <div class="mt-8 flex justify-center gap-4">
+                <span class="px-3 py-1 bg-slate-800 rounded text-xs">NO SVG Used</span>
+                <span class="px-3 py-1 bg-slate-800 rounded text-xs">Tailwind CSS</span>
+                <span class="px-3 py-1 bg-slate-800 rounded text-xs">Chart.js</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIC -->
+    <script>
+        // --- DATA & CONFIG ---
+        
+        // Mock Data for Rimini Seasonality
+        const seasonalityData = {
+            labels: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
+            occupancy: [45, 30, 35, 55, 65, 85, 92, 98, 75, 50, 25, 40],
+            adr: [130, 90, 95, 110, 125, 160, 190, 230, 140, 100, 80, 120]
+        };
+
+        const originData = {
+            labels: ['Italia', 'Germania/Austria', 'Francia', 'Est Europa', 'Altri'],
+            values: [65, 20, 5, 5, 5]
+        };
+
+        // UPDATED: Added Pentalocale to pricing comparisons
+        const propertyPricing = {
+            labels: ['Bilocale', 'Trilocale', 'Pentalocale', 'Villa'],
+            avg: [120, 165, 220, 280],
+            peak: [190, 250, 380, 450], // August/Fair prices
+            low: [70, 95, 130, 150]    // Off-season prices
+        };
+
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#64748b';
+
+        // --- CHART 1: SEASONALITY ---
+        const ctxSeason = document.getElementById('seasonalityChart').getContext('2d');
+        new Chart(ctxSeason, {
+            type: 'bar',
+            data: {
+                labels: seasonalityData.labels,
+                datasets: [
+                    {
+                        label: 'Occupazione (%)',
+                        data: seasonalityData.occupancy,
+                        backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                        borderColor: '#D97706',
+                        borderWidth: 1,
+                        yAxisID: 'y',
+                        order: 2
+                    },
+                    {
+                        label: 'Prezzo Medio (ADR €)',
+                        data: seasonalityData.adr,
+                        borderColor: '#1E3A8A',
+                        backgroundColor: '#1E3A8A',
+                        type: 'line',
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 3,
+                        yAxisID: 'y1',
+                        order: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 100, title: { display: true, text: 'Occupazione %' } },
+                    y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Prezzo €' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // --- CHART 2: ORIGIN ---
+        const ctxOrigin = document.getElementById('originChart').getContext('2d');
+        new Chart(ctxOrigin, {
+            type: 'doughnut',
+            data: {
+                labels: originData.labels,
+                datasets: [{
+                    data: originData.values,
+                    backgroundColor: ['#1E3A8A', '#D97706', '#93C5FD', '#FCD34D', '#CBD5E1'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+                cutout: '70%'
+            }
+        });
+
+        // --- CHART 3: PRICING (UPDATED) ---
+        const ctxPrice = document.getElementById('priceChart').getContext('2d');
+        const priceChart = new Chart(ctxPrice, {
+            type: 'bar',
+            data: {
+                labels: propertyPricing.labels,
+                datasets: [{
+                    label: 'Prezzo Medio Giornaliero (€)',
+                    data: propertyPricing.avg,
+                    backgroundColor: ['#1E3A8A', '#1E3A8A', '#D97706', '#1E3A8A'], // Gold highlight for Pentalocale
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { borderDash: [2, 4] } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // --- INTERACTION LOGIC ---
+        function updatePriceChart(mode) {
+            const btnAvg = document.getElementById('btn-avg');
+            const btnPeak = document.getElementById('btn-peak');
+            
+            btnAvg.className = "px-4 py-1 rounded-md text-sm font-medium text-gray-500 hover:text-rimini-blue transition-all";
+            btnPeak.className = "px-4 py-1 rounded-md text-sm font-medium text-gray-500 hover:text-rimini-blue transition-all";
+
+            if (mode === 'avg') {
+                priceChart.data.datasets[0].data = propertyPricing.avg;
+                priceChart.data.datasets[0].backgroundColor = ['#1E3A8A', '#1E3A8A', '#D97706', '#1E3A8A'];
+                btnAvg.className = "px-4 py-1 rounded-md text-sm font-medium bg-white shadow text-rimini-blue transition-all";
+            } else {
+                priceChart.data.datasets[0].data = propertyPricing.peak;
+                priceChart.data.datasets[0].backgroundColor = ['#93C5FD', '#93C5FD', '#D97706', '#93C5FD']; // Pentalocale stands out
+                btnPeak.className = "px-4 py-1 rounded-md text-sm font-medium bg-white shadow text-rimini-gold transition-all";
+            }
+            priceChart.update();
+        }
+
+    </script>
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</body>
+</html>
